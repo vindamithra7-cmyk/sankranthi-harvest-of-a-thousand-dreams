@@ -88,9 +88,9 @@ export function HUD({ onInteract }) {
       {/* Top Left: Currencies & Chapter Objective */}
       <div className="hud-top-left" style={{ pointerEvents: 'auto' }}>
         <div className="currency-bar">
-          <div className="currency-pill" title="Coins">🪙 {coins}</div>
-          <div className="currency-pill" title="Festival Points">✨ {festivalPoints}</div>
-          <div className="currency-pill" title="Village Hearts">❤️ {hearts}</div>
+          <div className="currency-pill gold" title="Coins">🪙 {coins}</div>
+          <div className="currency-pill teal" title="Festival Points">✨ {festivalPoints}</div>
+          <div className="currency-pill rose" title="Village Hearts">❤️ {hearts}</div>
         </div>
 
         <div className="objective-card" onClick={() => setActiveModal('journal')} style={{ cursor: 'pointer' }}>
@@ -100,10 +100,13 @@ export function HUD({ onInteract }) {
           <div className="objective-text">
             {nextObj.label} ({objProgress}/{nextObj.target})
           </div>
-          <div style={{ display: 'flex', gap: 6, marginTop: 6, fontSize: '0.68rem', fontWeight: 700, color: '#6c513a' }}>
-            <span>🌾 {indicators.prosperity}%</span>
-            <span>🪔 {indicators.tradition}%</span>
-            <span>🤝 {indicators.togetherness}%</span>
+          <div className="progress-track" style={{ height: 5, marginTop: 6 }}>
+            <div className="progress-fill" style={{ width: `${Math.min(100, (objProgress / Math.max(1, nextObj.target)) * 100)}%` }} />
+          </div>
+          <div className="objective-pillars">
+            <span className="pillar-chip green">🌾 {indicators.prosperity}%</span>
+            <span className="pillar-chip orange">🪔 {indicators.tradition}%</span>
+            <span className="pillar-chip teal">🤝 {indicators.togetherness}%</span>
           </div>
         </div>
       </div>
@@ -114,25 +117,25 @@ export function HUD({ onInteract }) {
           <div className="glass-panel weather-chip">
             {wInfo.emoji} {wInfo.label}
           </div>
-          <button className="btn-icon" title="Market" onClick={() => setActiveModal('market')}>
+          <button className="btn-icon accent-orange" title="Market" aria-label="Market" onClick={() => setActiveModal('market')}>
             <Store size={17} />
           </button>
-          <button className="btn-icon" title="Sankranthi Hub" onClick={() => setActiveModal('festival')}>
+          <button className="btn-icon accent-teal" title="Sankranthi Hub" aria-label="Sankranthi Hub" onClick={() => setActiveModal('festival')}>
             <Sparkles size={17} />
           </button>
-          <button className="btn-icon" title="Quests (J)" onClick={() => setActiveModal('journal')}>
+          <button className="btn-icon" title="Quests (J)" aria-label="Quests" onClick={() => setActiveModal('journal')}>
             <ScrollText size={17} />
           </button>
-          <button className="btn-icon" title="Inventory (I)" onClick={() => setActiveModal('inventory')}>
+          <button className="btn-icon" title="Inventory (I)" aria-label="Inventory" onClick={() => setActiveModal('inventory')}>
             <Backpack size={17} />
           </button>
-          <button className="btn-icon" title="Photo Mode" onClick={() => setPhotoMode(true)}>
+          <button className="btn-icon" title="Photo Mode" aria-label="Photo Mode" onClick={() => setPhotoMode(true)}>
             <Camera size={17} />
           </button>
-          <button className="btn-icon" title={muted ? 'Unmute' : 'Mute'} onClick={() => updateSettings({ muted: !muted })}>
+          <button className="btn-icon" title={muted ? 'Unmute' : 'Mute'} aria-label={muted ? 'Unmute' : 'Mute'} onClick={() => updateSettings({ muted: !muted })}>
             {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
           </button>
-          <button className="btn-icon" title="Pause (Esc)" onClick={() => setScreen('paused')}>
+          <button className="btn-icon" title="Pause (Esc)" aria-label="Pause" onClick={() => setScreen('paused')}>
             <Pause size={17} />
           </button>
         </div>
@@ -140,10 +143,10 @@ export function HUD({ onInteract }) {
         {/* Live Mini-Map */}
         <div className="minimap-wrap" onClick={() => setActiveModal('map')} title="Open Village Map (M)">
           {/* River band */}
-          <div style={{ position: 'absolute', left: 0, right: 0, top: `${toPct(-38)}%`, height: '10%', background: '#38bdf8' }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: `${toPct(-38)}%`, height: '10%', background: 'linear-gradient(180deg, #0ea5e9, #14b8a6)' }} />
           {/* Roads */}
-          <div style={{ position: 'absolute', left: 0, right: 0, top: `${toPct(4) - 2}%`, height: '5%', background: '#d4ab78' }} />
-          <div style={{ position: 'absolute', top: '6%', bottom: '8%', left: `${toPct(0) - 2}%`, width: '5%', background: '#d4ab78' }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: `${toPct(4) - 2}%`, height: '5%', background: '#dfb57f' }} />
+          <div style={{ position: 'absolute', top: '6%', bottom: '8%', left: `${toPct(0) - 2}%`, width: '5%', background: '#dfb57f' }} />
           {/* Landmarks */}
           {MAP_LANDMARKS.map((lm) => (
             <div
@@ -157,39 +160,27 @@ export function HUD({ onInteract }) {
                 borderRadius: '50%',
                 background: lm.color,
                 border: '1.5px solid #fff',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.28)',
                 transform: 'translate(-50%, -50%)',
               }}
             />
           ))}
-          {/* Player Arrow */}
+          {/* Player Marker */}
           <div
             style={{
               position: 'absolute',
               left: `${toPct(playerPos.x)}%`,
               top: `${toPct(playerPos.z)}%`,
-              width: 11,
-              height: 11,
+              width: 12,
+              height: 12,
               borderRadius: '50%',
               background: '#fff',
               border: '3px solid #ea580c',
               transform: 'translate(-50%, -50%)',
-              boxShadow: '0 0 8px rgba(0,0,0,0.45)',
+              boxShadow: '0 0 10px rgba(255,255,255,0.9)',
             }}
           />
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 4,
-              right: 5,
-              fontSize: '0.6rem',
-              fontWeight: 800,
-              color: '#fff',
-              textShadow: '0 1px 3px rgba(0,0,0,0.75)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 3,
-            }}
-          >
+          <div className="minimap-label">
             <Map size={10} /> M
           </div>
         </div>
@@ -198,8 +189,8 @@ export function HUD({ onInteract }) {
       {/* Plot Health Inspector Card (when near or hovering a crop plot) */}
       {inspectedPlot && inspectedPlot.unlocked && (
         <div className="glass-panel plot-inspector" style={{ pointerEvents: 'auto' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <strong style={{ fontSize: '0.84rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 7 }}>
+            <strong style={{ fontSize: '0.86rem', color: 'var(--ink)' }}>
               {inspectedPlot.cropId
                 ? `${CROPS[inspectedPlot.cropId].emoji} ${CROPS[inspectedPlot.cropId].name}`
                 : 'Empty Farm Plot'}
@@ -217,17 +208,19 @@ export function HUD({ onInteract }) {
             </span>
           </div>
           {inspectedPlot.cropId && (
-            <div style={{ marginBottom: 6 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', marginBottom: 2 }}>
+            <div style={{ marginBottom: 7 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', fontWeight: 700, marginBottom: 3 }}>
                 <span>Growth</span>
-                <span>{inspectedPlot.stage === 3 ? 'READY!' : `${Math.round(inspectedPlot.growth)}%`}</span>
+                <span style={{ color: inspectedPlot.stage === 3 ? '#15803d' : 'var(--ink-soft)' }}>
+                  {inspectedPlot.stage === 3 ? 'READY!' : `${Math.round(inspectedPlot.growth)}%`}
+                </span>
               </div>
               <div className="progress-track">
                 <div className="progress-fill green" style={{ width: `${Math.round(inspectedPlot.growth)}%` }} />
               </div>
             </div>
           )}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3px 10px', fontSize: '0.72rem', color: '#5c4028' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 10px', fontSize: '0.73rem', color: 'var(--ink-soft)' }}>
             <span>💧 Moisture: <b>{Math.round(inspectedPlot.moisture)}%</b></span>
             <span>🌿 Nutrients: <b>{Math.round(inspectedPlot.nutrients)}%</b></span>
             <span>✨ Quality: <b>{Math.round(inspectedPlot.soilQuality)}%</b></span>
@@ -235,8 +228,8 @@ export function HUD({ onInteract }) {
           </div>
           {inspectedPlot.cropId && (
             <button
-              className="btn-secondary"
-              style={{ width: '100%', padding: '5px 8px', marginTop: 7, fontSize: '0.74rem' }}
+              className="btn-teal"
+              style={{ width: '100%', padding: '6px 10px', marginTop: 9, fontSize: '0.75rem' }}
               onClick={() => useGameStore.getState().useToolOnPlot(inspectedPlot.id, 'inspect')}
             >
               🔍 Inspect Crop / Pests
@@ -255,7 +248,7 @@ export function HUD({ onInteract }) {
         )}
 
         {selectedTool === 'seed' && (
-          <div className="glass-panel" style={{ display: 'flex', gap: 6, padding: '5px 8px', borderRadius: 999 }}>
+          <div className="glass-panel seed-strip">
             {Object.values(CROPS).map((c) => {
               const count = seeds[c.id] || 0;
               return (
@@ -263,12 +256,13 @@ export function HUD({ onInteract }) {
                   key={c.id}
                   onClick={() => setSelectedSeed(c.id)}
                   style={{
-                    padding: '4px 10px',
+                    padding: '5px 11px',
                     borderRadius: 999,
-                    fontSize: '0.76rem',
-                    fontWeight: 700,
-                    background: selectedSeed === c.id ? '#ea580c' : 'rgba(255,255,255,0.65)',
+                    fontSize: '0.77rem',
+                    fontWeight: 800,
+                    background: selectedSeed === c.id ? 'linear-gradient(135deg, #f97316, #ea580c)' : 'rgba(255,255,255,0.78)',
                     color: selectedSeed === c.id ? '#fff' : '#3a2210',
+                    border: selectedSeed === c.id ? '1.5px solid #fff3' : '1.5px solid rgba(146,94,34,0.16)',
                     opacity: count > 0 ? 1 : 0.45,
                   }}
                 >
@@ -297,11 +291,11 @@ export function HUD({ onInteract }) {
                 title={`${t.name}: ${t.desc}`}
               >
                 <span className="tool-key">{t.key}</span>
-                <span style={{ fontSize: '1.22rem', lineHeight: 1.1 }}>{t.emoji}</span>
+                <span style={{ fontSize: '1.26rem', lineHeight: 1.1 }}>{t.emoji}</span>
                 <span className="tool-label">{t.name}</span>
                 {badge !== null && (
-                  <span style={{ fontSize: '0.6rem', fontWeight: 800, color: '#b45309' }}>
-                    {t.id === 'water' && <Droplets size={8} style={{ display: 'inline' }} />}
+                  <span className="tool-badge">
+                    {t.id === 'water' && <Droplets size={9} />}
                     {badge}
                   </span>
                 )}

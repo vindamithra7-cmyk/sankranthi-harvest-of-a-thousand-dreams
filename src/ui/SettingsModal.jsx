@@ -15,13 +15,16 @@ export function SettingsModal() {
       <div className="modal-card narrow" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>⚙️ Settings</h2>
-          <button className="btn-icon" onClick={() => setActiveModal(null)}>
+          <button className="btn-icon" aria-label="Close" onClick={() => setActiveModal(null)}>
             <X size={18} />
           </button>
         </div>
-        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <strong>Audio Mute</strong>
+        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="setting-row">
+            <div>
+              <strong>Audio Mute</strong>
+              <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>Music, birdsong & farming SFX</div>
+            </div>
             <button
               className={settings.muted ? 'btn-secondary' : 'btn-green'}
               onClick={() => updateSettings({ muted: !settings.muted })}
@@ -30,8 +33,11 @@ export function SettingsModal() {
             </button>
           </div>
 
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontWeight: 700, fontSize: '0.88rem' }}>
-            Music Volume ({Math.round(settings.musicVol * 100)}%)
+          <label className="setting-slider-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span>Music Volume</span>
+              <span className="badge badge-gold">{Math.round(settings.musicVol * 100)}%</span>
+            </div>
             <input
               type="range"
               min="0"
@@ -42,8 +48,11 @@ export function SettingsModal() {
             />
           </label>
 
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontWeight: 700, fontSize: '0.88rem' }}>
-            SFX Volume ({Math.round(settings.sfxVol * 100)}%)
+          <label className="setting-slider-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span>SFX Volume</span>
+              <span className="badge badge-sky">{Math.round(settings.sfxVol * 100)}%</span>
+            </div>
             <input
               type="range"
               min="0"
@@ -54,8 +63,11 @@ export function SettingsModal() {
             />
           </label>
 
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontWeight: 700, fontSize: '0.88rem' }}>
-            Camera Sensitivity ({settings.cameraSensitivity.toFixed(1)}×)
+          <label className="setting-slider-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span>Camera Sensitivity</span>
+              <span className="badge badge-amber">{settings.cameraSensitivity.toFixed(1)}×</span>
+            </div>
             <input
               type="range"
               min="0.4"
@@ -66,18 +78,21 @@ export function SettingsModal() {
             />
           </label>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <strong>Dynamic Shadows</strong>
+          <div className="setting-row">
+            <div>
+              <strong>Dynamic Shadows</strong>
+              <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>Toggle for smoother FPS on older laptops</div>
+            </div>
             <button
-              className={settings.shadows ? 'btn-green' : 'btn-secondary'}
+              className={settings.shadows ? 'btn-teal' : 'btn-secondary'}
               onClick={() => updateSettings({ shadows: !settings.shadows })}
             >
-              {settings.shadows ? 'Enabled' : 'Performance Mode'}
+              {settings.shadows ? 'Enabled' : 'Performance'}
             </button>
           </div>
 
           {screen !== 'menu' && (
-            <div style={{ display: 'flex', gap: 10, paddingTop: 8, borderTop: '1px solid rgba(139,90,43,0.18)' }}>
+            <div style={{ display: 'flex', gap: 10, paddingTop: 10, borderTop: '1.5px solid rgba(139,90,43,0.16)', flexWrap: 'wrap' }}>
               <button className="btn-primary" style={{ flex: 1 }} onClick={() => saveGame(false)}>
                 <Save size={16} /> Save Now
               </button>

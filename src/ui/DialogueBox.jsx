@@ -24,20 +24,20 @@ export function DialogueBox() {
       <div className="dialogue-box">
         <div className="dialogue-avatar">{dialogue.emoji}</div>
         <div style={{ flex: 1 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-            <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', color: '#5b2806' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', color: '#542304' }}>
               {dialogue.name}
             </strong>
-            <span className="badge badge-amber">{dialogue.role}</span>
+            <span className="badge badge-sky">{dialogue.role}</span>
           </div>
-          <p style={{ marginTop: 6, fontSize: '0.92rem', lineHeight: 1.48, color: '#3b2414' }}>
+          <p style={{ marginTop: 7, fontSize: '0.92rem', lineHeight: 1.52, color: 'var(--ink-soft)' }}>
             {dialogue.text}
           </p>
-          <div style={{ display: 'flex', gap: 8, marginTop: 10, justifyContent: 'flex-end' }}>
-            <button className="btn-secondary" style={{ padding: '6px 14px', fontSize: '0.82rem' }} onClick={() => setDialogue(null)}>
+          <div style={{ display: 'flex', gap: 8, marginTop: 12, justifyContent: 'flex-end' }}>
+            <button className="btn-secondary" style={{ padding: '7px 15px', fontSize: '0.82rem' }} onClick={() => setDialogue(null)}>
               Close
             </button>
-            <button className="btn-primary" style={{ padding: '6px 16px', fontSize: '0.82rem' }} onClick={quickAction}>
+            <button className="btn-primary" style={{ padding: '7px 17px', fontSize: '0.82rem' }} onClick={quickAction}>
               {dialogue.npcId === 'grandpa' ? 'Open Journal' : 'Let’s Go!'}
             </button>
           </div>

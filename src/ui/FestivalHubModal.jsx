@@ -1,6 +1,51 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { X, Play, Sparkles } from 'lucide-react';
 import { useGameStore } from '../systems/gameStore';
+
+const CARD_THEMES = {
+  muggu: {
+    bar: 'linear-gradient(90deg, #ec4899, #f4b400)',
+    soft: 'linear-gradient(135deg, #fce7f3, #fef3c7)',
+    border: 'rgba(236, 72, 153, 0.34)',
+    solid: '#db2777',
+  },
+  kite: {
+    bar: 'linear-gradient(90deg, #0d9488, #38bdf8)',
+    soft: 'linear-gradient(135deg, #ccfbf1, #e0f2fe)',
+    border: 'rgba(13, 148, 136, 0.36)',
+    solid: '#0d9488',
+  },
+  pongal: {
+    bar: 'linear-gradient(90deg, #f4b400, #ea580c)',
+    soft: 'linear-gradient(135deg, #fef3c7, #ffedd5)',
+    border: 'rgba(244, 180, 0, 0.48)',
+    solid: '#d97706',
+  },
+  cycling: {
+    bar: 'linear-gradient(90deg, #2e8b43, #14b8a6)',
+    soft: 'linear-gradient(135deg, #dcfce7, #ccfbf1)',
+    border: 'rgba(46, 139, 67, 0.38)',
+    solid: '#2e8b43',
+  },
+  bhogi: {
+    bar: 'linear-gradient(90deg, #ea580c, #ef4444)',
+    soft: 'linear-gradient(135deg, #ffedd5, #fee2e2)',
+    border: 'rgba(234, 88, 12, 0.36)',
+    solid: '#ea580c',
+  },
+  gangireddu: {
+    bar: 'linear-gradient(90deg, #d97706, #c81e3a)',
+    soft: 'linear-gradient(135deg, #fef3c7, #ffe4e6)',
+    border: 'rgba(200, 30, 58, 0.3)',
+    solid: '#c81e3a',
+  },
+  rooster: {
+    bar: 'linear-gradient(90deg, #14b8a6, #f4b400)',
+    soft: 'linear-gradient(135deg, #ccfbf1, #fef9c3)',
+    border: 'rgba(20, 184, 166, 0.34)',
+    solid: '#0f766e',
+  },
+};
 
 export function FestivalHubModal() {
   const stats = useGameStore((s) => s.stats);
@@ -24,38 +69,58 @@ export function FestivalHubModal() {
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>🎉 Mana Sankranthi Festival Hub</h2>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span className="badge badge-amber">✨ {festivalPoints} FP</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span className="badge badge-sky">✨ {festivalPoints} FP</span>
             <span className="badge badge-rose">❤️ {hearts} Hearts</span>
-            <button className="btn-icon" onClick={() => setActiveModal(null)}>
+            <button className="btn-icon" aria-label="Close" onClick={() => setActiveModal(null)}>
               <X size={18} />
             </button>
           </div>
         </div>
         <div className="modal-body">
-          <div className="card-grid">
-            {activities.map((a) => (
-              <div key={a.id} className="item-card highlight">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>{a.emoji} {a.name}</strong>
-                  <span className="badge badge-green">{a.badge}</span>
-                </div>
-                <p style={{ fontSize: '0.8rem', color: '#6c513a', flex: 1 }}>{a.desc}</p>
-                <button className="btn-primary" onClick={() => setActiveModal(a.id)}>
-                  Play Now
-                </button>
-              </div>
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, color: 'var(--ink-soft)', fontSize: '0.85rem', fontWeight: 600 }}>
+            <Sparkles size={15} color="#ea580c" />
+            <span>Pick a festival activity to earn Festival Points, Village Hearts, and decorate Chintalapalle!</span>
           </div>
 
-          <div className="item-card" style={{ marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          <div className="hub-grid">
+            {activities.map((a) => {
+              const t = CARD_THEMES[a.id] || CARD_THEMES.pongal;
+              return (
+                <div
+                  key={a.id}
+                  className="hub-card"
+                  style={{
+                    '--accent-bar': t.bar,
+                    '--accent-soft': t.soft,
+                    '--accent-border': t.border,
+                    '--accent-solid': t.solid,
+                  }}
+                >
+                  <div className="hub-card-top">
+                    <div className="hub-medallion">{a.emoji}</div>
+                    <span className="badge badge-green">{a.badge}</span>
+                  </div>
+                  <div className="hub-card-title">{a.name}</div>
+                  <p className="hub-card-desc">{a.desc}</p>
+                  <button className="btn-primary" style={{ width: '100%' }} onClick={() => setActiveModal(a.id)}>
+                    <Play size={15} /> Play Now
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hub-finale-banner">
             <div>
-              <strong>🛕 Ready for the Grand Sankranthi Finale?</strong>
-              <div style={{ fontSize: '0.8rem', color: '#6c513a' }}>
+              <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', color: '#542304' }}>
+                🛕 Ready for the Grand Sankranthi Finale?
+              </strong>
+              <div style={{ fontSize: '0.81rem', color: 'var(--ink-soft)', marginTop: 2 }}>
                 Launch the ending celebration anytime to see Chintalapalle transformed in full glory!
               </div>
             </div>
-            <button className="btn-green" onClick={triggerGrandCelebration}>
+            <button className="btn-teal" onClick={triggerGrandCelebration}>
               Celebrate Together!
             </button>
           </div>

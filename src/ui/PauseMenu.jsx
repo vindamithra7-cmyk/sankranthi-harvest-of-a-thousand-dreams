@@ -12,27 +12,32 @@ export function PauseMenu() {
     <div className="modal-backdrop">
       <div className="modal-card narrow">
         <div className="modal-header">
-          <h2>⏸️ Paused</h2>
+          <h2>⏸️ Game Paused</h2>
+          <span className="badge badge-gold">Chintalapalle</span>
         </div>
         <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <button className="btn-primary" onClick={() => setScreen('playing')}>
+          <button className="btn-primary" style={{ padding: '13px 20px' }} onClick={() => setScreen('playing')}>
             <Play size={17} /> Resume Village
           </button>
-          <button className="btn-green" onClick={() => saveGame(false)}>
+          <button className="btn-green" style={{ padding: '12px 20px' }} onClick={() => saveGame(false)}>
             <Save size={17} /> Save Progress
           </button>
-          <button className="btn-secondary" onClick={() => { setScreen('playing'); setActiveModal('map'); }}>
-            <Map size={17} /> Open Village Map
-          </button>
-          <button className="btn-secondary" onClick={() => { setScreen('playing'); setPhotoMode(true); }}>
-            <Camera size={17} /> Photo Mode
-          </button>
-          <button className="btn-secondary" onClick={() => { setScreen('playing'); setActiveModal('settings'); }}>
-            <Settings size={17} /> Settings
-          </button>
-          <button className="btn-secondary" onClick={() => { saveGame(true); setScreen('menu'); }}>
-            <Home size={17} /> Main Menu
-          </button>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <button className="btn-teal" onClick={() => { setScreen('playing'); setActiveModal('map'); }}>
+              <Map size={16} /> Map
+            </button>
+            <button className="btn-secondary" onClick={() => { setScreen('playing'); setPhotoMode(true); }}>
+              <Camera size={16} /> Photo Mode
+            </button>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <button className="btn-secondary" onClick={() => { setScreen('playing'); setActiveModal('settings'); }}>
+              <Settings size={16} /> Settings
+            </button>
+            <button className="btn-secondary" onClick={() => { saveGame(true); setScreen('menu'); }}>
+              <Home size={16} /> Main Menu
+            </button>
+          </div>
         </div>
       </div>
     </div>

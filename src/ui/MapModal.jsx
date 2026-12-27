@@ -10,6 +10,18 @@ export function MapModal() {
 
   const toPct = (val) => Math.max(5, Math.min(95, ((val + 44) / 88) * 100));
 
+  const safeTeleport = (lm) => {
+    const offsets = {
+      river: [0, -27.5],
+      grandpa: [-14, 28.2],
+      bhogi: [10, -3.5],
+      kitchen: [20, 27.2],
+      temple: [26, -15.5],
+    };
+    const [tx, tz] = offsets[lm.id] || [lm.x, lm.z];
+    teleportTo(tx, tz, lm.label);
+  };
+
   return (
     <div className="modal-backdrop" onClick={() => setActiveModal(null)}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
@@ -44,7 +56,7 @@ export function MapModal() {
             {MAP_LANDMARKS.map((lm) => (
               <button
                 key={lm.id}
-                onClick={() => teleportTo(lm.x, lm.z === -34 ? -28 : lm.z === 33 ? 28.5 : lm.z, lm.label)}
+                onClick={() => safeTeleport(lm)}
                 style={{
                   position: 'absolute',
                   left: `${toPct(lm.x)}%`,
@@ -106,7 +118,7 @@ export function MapModal() {
                 key={lm.id}
                 className="btn-secondary"
                 style={{ justifyContent: 'space-between', padding: '7px 12px', fontSize: '0.82rem' }}
-                onClick={() => teleportTo(lm.x, lm.z === -34 ? -28 : lm.z === 33 ? 28.5 : lm.z, lm.label)}
+                onClick={() => safeTeleport(lm)}
               >
                 <span>{lm.emoji} {lm.label}</span>
                 <Navigation size={13} />
