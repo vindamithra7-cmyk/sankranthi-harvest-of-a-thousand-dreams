@@ -25,6 +25,7 @@ import { VictoryEnding } from './ui/VictoryEnding';
 import { MugguMaster } from './minigames/MugguMaster';
 import { KiteChampionship } from './minigames/KiteChampionship';
 import { PongalChallenge } from './minigames/PongalChallenge';
+import { CyclingChallenge } from './minigames/CyclingChallenge';
 import { BhogiRitual } from './minigames/BhogiRitual';
 import { GangiredduParade } from './minigames/GangiredduParade';
 import { RoosterParade } from './minigames/RoosterParade';
@@ -101,6 +102,7 @@ function GameShell() {
       {activeModal === 'muggu' && <MugguMaster />}
       {activeModal === 'kite' && <KiteChampionship />}
       {activeModal === 'pongal' && <PongalChallenge />}
+      {activeModal === 'cycling' && <CyclingChallenge />}
       {activeModal === 'bhogi' && <BhogiRitual />}
       {activeModal === 'gangireddu' && <GangiredduParade />}
       {activeModal === 'rooster' && <RoosterParade />}
